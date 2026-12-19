@@ -22,7 +22,7 @@ function App() {
   return (
     <BrowserRouter>
       <nav className="navbar">
-        <h2 className="logo">🍴 Foodie's Hub</h2>
+        <h2 className="logo">🍴 Pista House</h2>
 
         <div className="nav-links">
           <Link to="/">Home</Link>
