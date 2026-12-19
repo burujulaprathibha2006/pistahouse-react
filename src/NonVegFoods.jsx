@@ -1,6 +1,9 @@
+
 import React from "react";
 import { useDispatch } from "react-redux";
 import { addToCart } from "./CartSlice";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import "./NonVegFoods.css";
 
 const nonVegItems = [
@@ -14,6 +17,16 @@ const nonVegItems = [
 
 function NonVegFoods() {
   const dispatch = useDispatch();
+
+  const handleAddToCart = (item) => {
+    dispatch(addToCart(item));
+
+    toast.success(`${item.name} added to cart!`, {
+      position: "top-right",
+      autoClose: 2000,
+      theme: "colored"
+    });
+  };
 
   return (
     <div className="food-page nonveg-page">
@@ -29,13 +42,15 @@ function NonVegFoods() {
               <h3>{item.name}</h3>
               <h4>₹{item.price}</h4>
 
-              <button onClick={() => dispatch(addToCart(item))}>
+              <button onClick={() => handleAddToCart(item)}>
                 Add to Cart
               </button>
             </div>
           </div>
         ))}
       </div>
+
+      <ToastContainer />
     </div>
   );
 }

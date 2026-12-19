@@ -3,6 +3,9 @@ import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import QRCode from "react-qr-code";
 
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
 import {
   increment,
   decrement,
@@ -21,7 +24,6 @@ function Cart() {
     0
   );
 
-  // Enter your UPI ID here
   const upiId = "9390241021@ybl";
 
   const upiLink =
@@ -29,6 +31,63 @@ function Cart() {
     `&pn=Prathibha%20Hub` +
     `&am=${total.toFixed(2)}` +
     `&cu=INR`;
+
+  // Increase Quantity
+  const handleIncrement = (item) => {
+    dispatch(increment(item.id));
+
+    toast.success(`${item.name} quantity increased!`, {
+      position: "top-right",
+      autoClose: 2000,
+      theme: "colored"
+    });
+  };
+
+  // Decrease Quantity
+  const handleDecrement = (item) => {
+    dispatch(decrement(item.id));
+
+    if (item.quantity === 1) {
+      toast.info(`${item.name} removed from cart!`, {
+        position: "top-right",
+        autoClose: 2000,
+        theme: "colored"
+      });
+    } else {
+      toast.warning(`${item.name} quantity decreased!`, {
+        position: "top-right",
+        autoClose: 2000,
+        theme: "colored"
+      });
+    }
+  };
+
+  // Remove Item
+  const handleRemove = (item) => {
+    dispatch(removeFromCart(item.id));
+
+    toast.error(`${item.name} removed from cart!`, {
+      position: "top-right",
+      autoClose: 2000,
+      theme: "colored"
+    });
+  };
+
+  // Clear Cart
+  const handleClearCart = () => {
+    if (cartItems.length === 0) {
+      toast.warning("Your cart is already empty!");
+      return;
+    }
+
+    dispatch(clearCart());
+
+    toast.success("All items removed from cart!", {
+      position: "top-right",
+      autoClose: 2000,
+      theme: "colored"
+    });
+  };
 
   return (
     <div className="cart-page">
@@ -52,9 +111,7 @@ function Cart() {
 
                   <div className="quantity">
                     <button
-                      onClick={() =>
-                        dispatch(decrement(item.id))
-                      }
+                      onClick={() => handleDecrement(item)}
                     >
                       -
                     </button>
@@ -62,9 +119,7 @@ function Cart() {
                     <span>{item.quantity}</span>
 
                     <button
-                      onClick={() =>
-                        dispatch(increment(item.id))
-                      }
+                      onClick={() => handleIncrement(item)}
                     >
                       +
                     </button>
@@ -76,9 +131,7 @@ function Cart() {
 
                   <button
                     className="remove-btn"
-                    onClick={() =>
-                      dispatch(removeFromCart(item.id))
-                    }
+                    onClick={() => handleRemove(item)}
                   >
                     Remove
                   </button>
@@ -92,7 +145,7 @@ function Cart() {
 
             <button
               className="clear-btn"
-              onClick={() => dispatch(clearCart())}
+              onClick={handleClearCart}
             >
               Clear Cart
             </button>
@@ -123,6 +176,8 @@ function Cart() {
           </div>
         </>
       )}
+
+      <ToastContainer />
     </div>
   );
 }
