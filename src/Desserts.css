@@ -1,0 +1,16 @@
+
+.desserts-page {
+  background: #fff8fb;
+}
+
+.desserts-page h1 {
+  color: #c2185b;
+}
+
+.desserts-page .food-info button {
+  background: #c2185b;
+}
+
+.desserts-page .food-info button:hover {
+  background: #880e4f;
+}

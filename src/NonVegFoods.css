@@ -1,0 +1,16 @@
+
+.nonveg-page {
+  background: #fffaf7;
+}
+
+.nonveg-page h1 {
+  color: #a52a2a;
+}
+
+.nonveg-page .food-info button {
+  background: #d84315;
+}
+
+.nonveg-page .food-info button:hover {
+  background: #a52a2a;
+}
