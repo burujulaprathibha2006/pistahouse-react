@@ -12,7 +12,8 @@ const nonVegItems = [
   { id: 9, name: "Chicken Tikka", price: 200, image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?w=500" },
   { id: 10, name: "Fish Fry", price: 180, image: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=500" },
   { id: 11, name: "Mutton Biryani", price: 250, image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=500" },
-  { id: 12, name: "Chicken Wings", price: 190, image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500" }
+  { id: 12, name: "Chicken Wings", price: 190, image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=500" },
+  
 ];
 
 function NonVegFoods() {

@@ -1,11 +1,12 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import QRCode from "react-qr-code";
 
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-
+import emailjs from "@emailjs/browser";
+import Swal from "sweetalert2";
 import {
   increment,
   decrement,
@@ -14,15 +15,20 @@ import {
 } from "./CartSlice";
 
 import "./Cart.css";
+import confetti from "canvas-confetti";
 
 function Cart() {
   const cartItems = useSelector((state) => state.cart);
   const dispatch = useDispatch();
-
+  const [customerEmail, setCustomerEmail] = useState("");
   const total = cartItems.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
+  const platformFee = total * 0.15;
+const taxes = total * 0.02;
+const grandTotal = total + platformFee + taxes;
+  
 
   const upiId = "9390241021@ybl";
 
@@ -88,7 +94,62 @@ function Cart() {
       theme: "colored"
     });
   };
+   const templateParams = {
+    order_id: "ORDER123",
+    orders: cartItems.map((item) => ({
+      name: item.name,
+      price: (item.price * item.quantity).toFixed(2),
+      units: item.quantity,
+    })),
+    cost: {
+      platform:  platformFee.toFixed(2),
+      taxes: taxes.toFixed(2) ,
+      grandtotal: grandTotal.toFixed(2),
+      total: total.toFixed(2),
+    },
+    email: customerEmail,
+  };
 
+ let handleCheckout = () => {
+    emailjs.send(
+        "service_70s85vv",
+        "template_nilph8a",
+        templateParams,
+        "3BeJCloqK8xJKqxhn",
+      )
+      .then(() => {
+        // alert("✅ Email sent successfully");
+        Swal.fire({
+      icon: "success",
+		
+      title: "✅ Order Placed!",
+      text: `Your order has been placed successfully.\nOrder ID: ${12345}`,
+
+	  showConfirmButton: true,
+	  confirmButtonText: "Track Order",
+	  confirmButtonColor: "#2563eb", 
+	  
+	  showCancelButton: true,
+      cancelButtonText: "Close",
+      cancelButtonColor: "#ef4444", 
+
+	  timer: 3000, 
+      timerProgressBar: true,
+    }).then(() => {
+  confetti({
+    particleCount: 100,
+    spread: 120,
+    shapes: ["circle"],
+    scalar: 3,
+    gravity: -0.5,
+    colors: ["#ff0000", "#ff69b4", "#0000ff", "#ffff00", "#00ff00"],
+    ticks: 300,
+  });
+});
+      })
+     .catch((error) => {alert("❌ Email sending failed:", error);});
+  };
+  
   return (
     <div className="cart-page">
       <h1>🛒 My Shopping Cart</h1>
@@ -173,6 +234,16 @@ function Cart() {
             <p className="payment-note">
               Google Pay | PhonePe | Paytm
             </p>
+            <div>
+            <label> 📧 Enter your Gmail to receive order confirmation </label>
+            <input
+            type="email"
+            value={customerEmail}
+            onChange={(e) => setCustomerEmail(e.target.value)}
+            placeholder="you@example.com"
+           />
+           <button onClick={handleCheckout}>✅ Checkout & Send Email</button>
+           </div>
           </div>
         </>
       )}
