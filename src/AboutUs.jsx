@@ -12,10 +12,10 @@ function AboutUs() {
       </section>
 
       <section className="about-content">
-        <h2>Welcome to Foodie's Hub</h2>
+        <h2>Welcome to pista house</h2>
 
         <p>
-          Foodie's Hub is an online food ordering website
+          pista house is an online food ordering website
           where customers can explore and order their
           favourite foods easily.
         </p>

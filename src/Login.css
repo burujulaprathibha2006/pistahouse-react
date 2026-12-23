@@ -1,0 +1,86 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e8efff, #f5f3ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Login Form */
+form {
+  width: 400px;
+  padding: 45px 38px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  box-shadow: 0 15px 45px rgba(30, 41, 59, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Input Fields */
+form input {
+  width: 100%;
+  height: 55px;
+  padding: 0 17px;
+  font-size: 15px;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 1px solid #dce3ed;
+  border-radius: 9px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+form input::placeholder {
+  color: #94a3b8;
+}
+
+form input:focus {
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.10);
+}
+
+/* Login Button */
+form button {
+  width: 100%;
+  height: 53px;
+  margin-top: 5px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #ffffff;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+form button:hover {
+  background: linear-gradient(135deg, #4338ca, #4f46e5);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25);
+}
+
+form button:active {
+  transform: scale(0.98);
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  form {
+    width: 90%;
+    padding: 30px 22px;
+  }
+}

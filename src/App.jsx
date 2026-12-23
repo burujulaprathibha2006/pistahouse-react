@@ -10,6 +10,8 @@ import Cart from "./Cart";
 import AboutUs from "./AboutUs";
 
 import "./App.css";
+import Register from "./Register";
+import Login from "./Login";
 
 function App() {
   const cartItems = useSelector((state) => state.cart);
@@ -18,6 +20,16 @@ function App() {
     (total, item) => total + item.quantity,
     0
   );
+  let user = JSON.parse(localStorage.getItem("loggedInUser"));
+
+
+  let logoutLogics = () =>{
+     // Remove logged in user
+    localStorage.removeItem("loggedInUser");
+
+    // Refresh page
+    window.location.reload();
+  }
 
   return (
     <BrowserRouter>
@@ -31,6 +43,15 @@ function App() {
           <Link to="/desserts">Desserts</Link>
           <Link to="/cart">Cart ({cartItems.length})</Link>
           <Link to="/about">About Us</Link>
+          <Link to="/register">Register</Link>
+          {user ? (
+              <>
+                <span>Welcome {user.email}</span>
+		           <button onClick={logoutLogics}>Logout</button>
+               </>
+            ): (
+            <Link to="/login">Login</Link>
+            )}
         </div>
       </nav>
 
@@ -41,6 +62,8 @@ function App() {
         <Route path="/desserts" element={<Desserts />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/about" element={<AboutUs />} />
+        <Route path="/login" element={<Login/>} />
+        <Route path="/register" element={<Register/>} />
       </Routes>
 
       <footer className="footer">
