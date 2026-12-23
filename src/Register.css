@@ -1,69 +1,111 @@
+/* Register Container */
 
-* {
-  margin: 0;
-  padding: 0;
+.register-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 40px 15px;
   box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  min-height: 100vh;
-}
+/* Register Form */
 
-form {
+.register-form {
   width: 380px;
-  margin: 80px auto;
   padding: 35px;
-  background-color: white;
-  border-radius: 15px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 17px;
 }
 
-form input {
+/* Heading */
+
+.register-form h2 {
+  text-align: center;
+  font-size: 26px;
+  color: #292929;
+  margin: 0;
+}
+
+.register-subtitle {
+  text-align: center;
+  color: #888888;
+  font-size: 14px;
+  margin: 0 0 8px;
+}
+
+/* Input Fields */
+
+.register-form input {
   width: 100%;
-  padding: 14px 15px;
-  border: 1px solid #ddd;
-  border-radius: 8px;
+  height: 46px;
+  padding: 0 14px;
+  border: 1px solid #d5d5d5;
+  border-radius: 6px;
   outline: none;
-  font-size: 15px;
+  font-size: 14px;
+  color: #333333;
+  background: #ffffff;
+  box-sizing: border-box;
   transition: 0.3s;
 }
 
-form input:focus {
-  border-color: #667eea;
-  box-shadow: 0 0 5px rgba(102, 126, 234, 0.4);
+.register-form input:focus {
+  border-color: #555555;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
 }
 
-form input::placeholder {
-  color: #999;
+.register-form input::placeholder {
+  color: #999999;
 }
 
-form button {
+/* Register Button */
+
+.register-form button {
   width: 100%;
-  padding: 14px;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  color: white;
+  height: 46px;
+  background: #292929;
+  color: #ffffff;
   border: none;
-  border-radius: 8px;
-  font-size: 17px;
-  font-weight: bold;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
   transition: 0.3s;
 }
 
-form button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+.register-form button:hover {
+  background: #000000;
 }
 
-@media (max-width: 450px) {
-  form {
-    width: 90%;
-    padding: 25px;
-    margin: 50px auto;
+/* Login Link */
+
+.register-form label {
+  text-align: center;
+  font-size: 14px;
+  color: #666666;
+}
+
+.register-form label a {
+  color: #222222;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 5px;
+}
+
+.register-form label a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+  .register-form {
+    width: 100%;
+    padding: 25px 20px;
   }
 }
