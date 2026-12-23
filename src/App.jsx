@@ -46,7 +46,7 @@ function App() {
           <Link to="/register">Register</Link>
           {user ? (
               <>
-                <span>Welcome {user.email}</span>
+                <span>Welcome {user.email.substring(0, user.email.indexOf("@"))}</span>
 		           <button onClick={logoutLogics}>Logout</button>
                </>
             ): (
